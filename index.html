@@ -246,6 +246,7 @@ x-dc{display:none}
 #cover{font-family:var(--fs-sans);color:#2B2723;-webkit-font-smoothing:antialiased}
 .m-order{pointer-events:auto;align-self:flex-start;min-height:40px;padding:0 16px;border:0;background:#1F1B18;color:#FBF8F2;font-family:var(--fs-sans);font-size:13px;font-weight:600;cursor:pointer;text-shadow:none}
 .m-order:hover{background:#8A5F59}
+@media(max-width:359px){.m-head .m-kick{max-width:118px;top:22px!important;font-size:14px!important}}
 .m-order-end{align-self:center;min-height:48px;padding:0 24px;font-size:15px}
 /* Название на обложке: видно сразу, ещё до сцены (на медленной сети сцена появляется через 10 с и дольше).
    Стоит там же, где его потом рисует сцена: на телефоне — над подписью, на широком экране — слева внизу. */
@@ -370,9 +371,22 @@ concept-card{--cc-font:'Onest',sans-serif;--cc-left:max(18px,env(safe-area-inset
   }
   #boot{--paper:#f6f2ea;--ink:#2b2723;--face:Onest,Arial,sans-serif}
 #boot .signature{font:500 clamp(40px,11vw,82px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.025em}
-#boot svg{width:min(42vw,24vh,186px)}
-#boot .bud{transform-origin:57px 64px;animation:bloom 3.6s ease-in-out infinite}
-@keyframes bloom{50%{transform:rotate(-6deg) scale(1.09)}}
+#boot svg{width:min(84vw,82vh,480px)}
+#boot .corolla,#boot .sprig{transform-origin:0 0;animation:openRose 3.4s ease-in-out infinite}
+#boot .sprig{animation-name:spreadLeaves}
+@keyframes openRose{0%,100%{transform:rotate(-24deg) scale(.66)}50%{transform:rotate(12deg) scale(1)}}
+@keyframes spreadLeaves{0%,100%{transform:scaleX(.78) rotate(-5deg)}50%{transform:scaleX(1) rotate(3deg)}}
+#boot.preview .signature{display:grid}
+#boot.preview #boot-title,#boot .note:has(>div[hidden]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+#boot.preview .note{position:absolute;max-width:calc(100% - 32px);box-sizing:border-box;border-radius:4px;padding:8px 14px;font-size:13px}
+#boot.preview .note button{min-height:44px;margin:0;text-underline-offset:3px}
+#boot.preview{background:linear-gradient(transparent calc(100% - 100px),#faf6efe6)}
+#boot.preview svg{width:min(76vw,38vh,300px)}
+#boot.preview .note{top:26%;left:50%;transform:translateX(-50%);width:max-content}
+@media(max-width:499px){
+  #boot.preview:has(~concept-card){padding-left:134px}
+  #boot.preview:has(~concept-card) svg{width:min(100vw - 160px,260px)}
+}
   @media (prefers-reduced-motion: reduce) {
     #boot * {
       animation: none !important;
@@ -381,10 +395,18 @@ concept-card{--cc-font:'Onest',sans-serif;--cc-left:max(18px,env(safe-area-inset
 </style>
 <dialog id="boot" aria-labelledby="boot-title">
   <div class="signature">
-    <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#59624c" stroke-width="1.1"><path d="M56 54Q46 76 63 116M53 85Q80 82 92 62Q65 63 53 85ZM57 100Q20 91 19 70Q41 71 57 100Z"/><path d="M53 85L77 72M57 100L30 79"/></g>
-<g class="bud" fill="#ead1ca" stroke="#8a5f59" stroke-width="1.1" stroke-linejoin="round"><path d="M57 63C18 62 14 29 28 30Q25 12 47 17Q58 0 74 14Q96 9 94 32Q110 47 76 59Z"/>
-<path d="M30 31Q51 22 68 51Q77 26 94 32M46 17Q66 20 68 51M75 14Q63 16 61 26M57 63Q60 46 27 38M58 62Q66 41 96 40"/>
-<path d="M44 21Q54 13 61 27Q53 19 50 26Q55 33 68 51Q41 28 44 21" fill="#f9ece1"/></g></svg>
+    <svg aria-hidden="true" viewBox="0 0 308 80" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="translate(154 40)"><g stroke="#515d44" stroke-width="1.2"><g class="sprig"><path d="M25 0C63 16 93-16 143 0M72 2Q83-9 87-18M103-5Q116-2 122 6"/>
+<path fill="#768062" d="M34 3Q45-15 69-14Q57-1 34 3M52 5Q64 18 86 14Q76 3 52 5M85-4Q98-19 114-17Q99-6 85-4M108-5Q121-12 138-5Q125-7 108-5"/>
+<path stroke="#f6f2ea" stroke-width=".7" d="M39 1L61-11M57 7L78 13M91-7L108-15"/>
+<g fill="#b46b64" stroke="none"><circle cx="87" cy="-18" r="2.7"/><circle cx="122" cy="6" r="2.2"/><circle cx="146" cy="1" r="1.6"/></g></g><g transform="scale(-1 1)"><g class="sprig"><path d="M25 0C63 16 93-16 143 0M72 2Q83-9 87-18M103-5Q116-2 122 6"/>
+<path fill="#768062" d="M34 3Q45-15 69-14Q57-1 34 3M52 5Q64 18 86 14Q76 3 52 5M85-4Q98-19 114-17Q99-6 85-4M108-5Q121-12 138-5Q125-7 108-5"/>
+<path stroke="#f6f2ea" stroke-width=".7" d="M39 1L61-11M57 7L78 13M91-7L108-15"/>
+<g fill="#b46b64" stroke="none"><circle cx="87" cy="-18" r="2.7"/><circle cx="122" cy="6" r="2.2"/><circle cx="146" cy="1" r="1.6"/></g></g></g></g>
+<g stroke="#fff1df" stroke-width="1.25" stroke-linejoin="round"><g transform="rotate(0) scale(1)" fill="#ecc1ae">
+<g class="corolla" style="animation-delay:-0s"><path transform="rotate(0)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(72)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(144)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(216)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(288)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/></g></g><g transform="rotate(37) scale(0.74)" fill="#de9788">
+<g class="corolla" style="animation-delay:-0.32s"><path transform="rotate(0)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(72)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(144)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(216)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(288)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/></g></g><g transform="rotate(74) scale(0.5476)" fill="#bd6861">
+<g class="corolla" style="animation-delay:-0.64s"><path transform="rotate(0)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(72)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(144)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(216)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(288)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/></g></g><g transform="rotate(111) scale(0.405224)" fill="#903f40">
+<g class="corolla" style="animation-delay:-0.96s"><path transform="rotate(0)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(72)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(144)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(216)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/><path transform="rotate(288)" d="M-5 1C-18-6-27-17-19-24C-14-29-12-26-5-30C3-35 18-31 20-21C8-22 0-13-5 1Z"/></g></g></g><circle r="4" fill="#752f32"/></g></svg>
     <div id="boot-title">Ателье <em>Флёр</em></div>
   </div>
   <div class="note">
